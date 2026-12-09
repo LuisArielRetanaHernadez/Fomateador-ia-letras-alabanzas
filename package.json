@@ -3,8 +3,13 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
+  "workspaces": [
+    "formateador-ia-backend",
+    "formateado-ia-frontend"
+  ],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev:backend": "npm run dev -w formateador-ia-backend",
+    "prod:backend": "npm run start -w formateador-ia-backend"
   },
   "keywords": [],
   "author": "",
