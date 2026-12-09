@@ -1,5 +1,6 @@
 
-import clientAgent from "../../IA_Agent/IA_Agent.js"
+import ClientIA from "../../IA_Agent/Instans_IA.js"
+import { InternalServerError } from "../utils/ManagerError.js";
 import { tryCatch } from "../utils/tryCatch.js";
 
 
@@ -15,22 +16,18 @@ export const formatearLyrics = tryCatch(async (req, res) => {
         Alignment: ${alignment}
     `;
 
-    const response = await clientAgent.interactions.create({
+    const response = await ClientIA.interactions.create({
         agent: "format-and-search-letters-musicv2",
         input: prompt,
-        environment: "remote"
-
+        environment: "remote",
     }, {
         timeout: 300_000, // 60 seconds timeout
     })
-    console.log("Response from agent:", response.output_text);
 
     if (!response || !response.output_text) {
-        return res.status(500).json({ error: "Failed to format lyrics" });
+        throw new InternalServerError('Error Formater Lyrics')
     }
 
-    return res.status(202).json({
-        song: res.output_text
-    })
+    res.status(200).json({ formattedLyrics: response.output_text });
     
 })
