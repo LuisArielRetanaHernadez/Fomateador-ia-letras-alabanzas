@@ -25,7 +25,7 @@ const INSTRUCTIONS = [
 `
 ]
 
-const SYSTEM_INSTRUCTIONS = INSTRUCTIONS[1];
+const SYSTEM_INSTRUCTIONS = INSTRUCTIONS[0];
 
 const ID_AGENT = "format-and-search-letters-musicv2";
 
