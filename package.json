@@ -9,7 +9,9 @@
   ],
   "scripts": {
     "dev:backend": "npm run dev -w formateador-ia-backend",
-    "prod:backend": "npm run start -w formateador-ia-backend"
+    "prod:backend": "npm run start -w formateador-ia-backend",
+    "dev:frontend": "npm run dev -w formateado-ia-frontend",
+    "prod:frontend": "npm run build -w formateado-ia-frontend"
   },
   "keywords": [],
   "author": "",
